@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style id="ldrcss">
+#ldr{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 35%,#3a2370,#1a1033 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#f5efe0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:opacity .5s}
+#ldr.out{opacity:0;pointer-events:none}
+#ldr .le{font-size:84px;line-height:1;animation:ldrb 1.1s ease-in-out infinite;filter:drop-shadow(0 4px 16px rgba(245,196,81,.55))}
+#ldr h1{margin:0;font-size:30px;color:#f5c451;text-shadow:0 2px 14px rgba(245,196,81,.4)}
+#ldr .lb{width:min(260px,70vw);height:12px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+#ldr .lb i{position:absolute;top:0;bottom:0;left:0;width:40%;border-radius:8px;background:linear-gradient(90deg,#7c4dff,#f5c451);animation:ldrs 1.2s ease-in-out infinite}
+#ldr p{margin:0;color:#b6a8d6;font-size:14px;text-align:center;padding:0 24px;min-height:20px}
+@keyframes ldrb{50%{transform:translateY(-12px) scale(1.06)}}
+@keyframes ldrs{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+</style>
+<title>Mythic Puzzles</title>
+<meta name="claude:search" content="A mythical-animal themed mobile puzzle game with three games: Dragon Gems (match-3 like Candy Crush), Mythic Map (jigsaw) and Rune Cards (memory match). Dark purple and gold look, levels that get harder, 1 to 3 stars per level, gems, a friendly purple dragon mascot, eggs that hatch into collectible creatures and treasure chests. Five worlds of 10 levels each (Magic Meadow, Crystal Cave, Underwater Kingdom, Sky Islands, Rainbow Forest). A hidden-friends picture game and 20 collectible creature cards. Realistic 3D jigsaw pieces. Dragon Gems has different board shapes, collect and jelly goals, and special blaster and rainbow gems for matches of 4 and 5. A trophy page with 9 badges to earn. Cheerful sound effects with a mute button. Helps (hint, shuffle, extra moves) bought with gems, a daily gift and a login streak flame. Progress saved on the device.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="ldr"><div class="le">🐲</div><h1>Mythic Puzzles</h1><div class="lb"><i></i></div><p id="ldt">Waking up the dragons...</p><span class="lver" id="ldv"></span></div>
+<div class="ver" id="ver"></div>
+<script>
+var VERSION='6.1'; /* *** CHANGE THE VERSION NUMBER HERE EACH UPDATE *** shows on the loading screen and in the corner of every screen */
+['ldv','ver'].forEach(function(i){var e=document.getElementById(i);if(e)e.textContent='v'+VERSION});
+(function(){var m=['Waking up the dragons...','Polishing the gems...','Hiding the eggs...','Counting the stars...'],i=0,t=document.getElementById('ldt');
+window.__ldI=setInterval(function(){i=(i+1)%m.length;if(t)t.textContent=m[i]},1800);
+window.__ldS=setTimeout(function(){if(t)t.textContent='Still loading... the first time can take a little while on a slow connection.'},15000);
+window.__ldT0=Date.now()})();
+</script>
+<main id="app"></main>
+<div id="win"><div class="box"><img id="wd" class="wd" alt=""><h2 id="wt"></h2><div id="wm"></div><div id="wb"></div></div></div>
+<script src="game.js"></script>
+</body>
+</html>
